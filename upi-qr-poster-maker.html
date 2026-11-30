@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom UPI QR Code & Shop Poster Maker A4 (12 Languages) | KaamKaj Bills</title>
+  <title>UPI QR Code & Shop Poster Maker A4 (12 Languages) | KaamKaj Bills</title>
   <meta name="description" content="Apni dukan ya office ke liye Scan & Pay Here wala A4 UPI Payment QR Standee Poster banayein 12 Indian languages mein - KaamKaj Bills." />
 
-  <!-- Crisp Indic, Latin & Urdu Fonts for HD PDF & Print -->
+  <!-- Crisp Indic, Latin & Urdu Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Noto+Sans+Oriya:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- QRious (Fast Client-Side Canvas QR Generator) & html2pdf.js 0.10.1 -->
+  <!-- QRious & html2pdf.js 0.10.1 Bundle -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
@@ -762,8 +762,7 @@
 
   function setPosterTheme(themeClass, btn) {
     currentPosterTheme = themeClass;
-    const poster = $('a4PosterSheet');
-    poster.className = themeClass;
+    $('a4PosterSheet').className = themeClass;
     document.querySelectorAll('.t-pill').forEach(p => p.classList.remove('active'));
     if (btn) btn.classList.add('active');
     saveLocally();
@@ -845,7 +844,6 @@
     $('out_upi_text').innerText = upiDisplay;
     $('out_footer_note').innerText = footRaw || t('defaultFooter');
 
-    // Construct official NPCI UPI deep-link URI
     let upiUri = `upi://pay?pa=${encodeURIComponent(upiDisplay)}&pn=${encodeURIComponent(shopDisplay)}&cu=INR`;
     const amtBadge = $('out_amt_badge');
     if (!isNaN(amtRaw) && amtRaw > 0) {
@@ -856,7 +854,6 @@
       amtBadge.style.display = 'none';
     }
 
-    // Generate crisp QR via QRious (renders directly into dataURL for reliable html2canvas capture)
     if (typeof QRious !== 'undefined') {
       const qr = new QRious({
         value: upiUri,
@@ -871,7 +868,7 @@
     }
   }
 
-  /* ==================== PROVEN A4 PDF EXPORT (VISIBLE OVERLAY + RELATIVE STAGING) ==================== */
+  /* ==================== PROVEN A4 PDF EXPORT ==================== */
   async function downloadA4PDF() {
     const btn = document.querySelector('.actions .btn-pdf');
     const originalButtonText = btn ? btn.textContent : '';
@@ -898,8 +895,6 @@
     const clone = source.cloneNode(true);
     clone.removeAttribute('id');
     clone.dir = document.documentElement.dir || 'ltr';
-
-    // Remove duplicate IDs inside clone
     clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
 
     clone.style.cssText = [
