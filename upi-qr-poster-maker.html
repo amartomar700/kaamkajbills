@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom UPI QR Code & Shop Poster Maker A4 (12 Languages) | KaamKaj Bills</title>
+  <meta name="description" content="Apni dukan ya office ke liye Scan & Pay Here wala A4 UPI Payment QR Standee Poster banayein 12 Indian languages mein - KaamKaj Bills." />
+
+  <!-- Crisp Indic, Latin & Urdu Fonts for HD PDF & Print -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans:wght@400;600;700;800;900&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Noto+Sans+Oriya:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- QRious (Fast Client-Side Canvas QR Generator) & html2pdf.js 0.10.1 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #0284c7;
+      --emerald: #10b981;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --input-bg: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+
+    body.dark-mode {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --input-bg: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --badge-bg: rgba(2, 132, 199, 0.22);
+      --badge-text: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gujarati',
+                   'Noto Sans Gurmukhi', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada',
+                   'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Nastaliq Urdu', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 0.25s, color 0.25s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top App Navigation Bar */
+    .app-navbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+    .nav-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .brand-tag {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .theme-btn, .nav-home-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .theme-btn:hover, .nav-home-link:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .lang-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .lang-picker span { font-size: 0.84rem; color: #0f172a; font-weight: 700; }
+    .lang-picker select {
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      padding: 3px 2px;
+    }
+
+    /* Main Workspace Layout */
+    .kb-workspace {
+      max-width: 1300px;
+      margin: 20px auto;
+      padding: 0 14px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .ctrl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .sec-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 2px 0 14px;
+    }
+
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fld { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .fld label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .fld input, .fld select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+      background: var(--input-bg);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .fld input:focus, .fld select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    /* Theme Selector Pills */
+    .theme-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .t-pill {
+      padding: 9px 6px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.18s;
+    }
+    .t-pill.active {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .form-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .save-status {
+      font-size: 0.76rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .btn-reset {
+      padding: 9px 14px;
+      background: var(--input-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-reset:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* ==================== PREVIEW CARD & TOOLBAR ==================== */
+    .preview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .preview-toolbar-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn-action:active { transform: scale(0.98); }
+    .btn-pdf { background: var(--emerald); box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25); }
+    .btn-print { background: var(--accent); box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25); }
+
+    /* ==================== A4 STANDEE POSTER PAPER ==================== */
+    .preview-scroll-box {
+      width: 100%;
+      background: #cbd5e1;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    #a4PosterSheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      min-height: 980px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 4px solid #0284c7;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    /* Poster Top Banner */
+    .poster-top {
+      background: linear-gradient(135deg, #0b172b 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 34px 24px 30px;
+    }
+    .poster-accept-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .poster-shop-name {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+      word-break: break-word;
+    }
+    .poster-tagline {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    /* Poster Middle QR Zone */
+    .poster-mid {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+    .scan-heading {
+      font-size: 24px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 18px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .qr-frame {
+      padding: 20px;
+      background: #ffffff;
+      border: 4px solid #0284c7;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.14);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #qrImageOut {
+      width: 290px;
+      height: 290px;
+      display: block;
+    }
+    .fixed-amt-badge {
+      margin-top: 14px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 900;
+      display: none;
+    }
+    .upi-id-pill {
+      margin-top: 20px;
+      background: #f1f5f9;
+      border: 1.5px dashed #64748b;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      word-break: break-all;
+    }
+    .upi-id-pill span {
+      color: #0284c7;
+      font-family: monospace;
+      font-size: 18px;
+    }
+
+    /* Supported UPI Apps Strip */
+    .apps-strip {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .app-chip {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* Poster Footer */
+    .poster-bottom {
+      background: #f8fafc;
+      border-top: 2px solid #e2e8f0;
+      padding: 16px 20px;
+      font-size: 12.5px;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    /* Theme Variations */
+    #a4PosterSheet.theme-gold { border-color: #d97706; }
+    #a4PosterSheet.theme-gold .poster-top { background: linear-gradient(135deg, #451a03 0%, #b45309 100%); }
+    #a4PosterSheet.theme-gold .qr-frame { border-color: #d97706; }
+    #a4PosterSheet.theme-gold .upi-id-pill span { color: #b45309; }
+
+    #a4PosterSheet.theme-green { border-color: #15803d; }
+    #a4PosterSheet.theme-green .poster-top { background: linear-gradient(135deg, #052e16 0%, #15803d 100%); }
+    #a4PosterSheet.theme-green .qr-frame { border-color: #16a34a; }
+    #a4PosterSheet.theme-green .upi-id-pill span { color: #15803d; }
+
+    #a4PosterSheet.theme-dark { border-color: #0f172a; background: #0f172a; color: #f8fafc; }
+    #a4PosterSheet.theme-dark .poster-top { background: linear-gradient(135deg, #020617 0%, #1e293b 100%); border-bottom: 2px solid #f59e0b; }
+    #a4PosterSheet.theme-dark .scan-heading { color: #fbbf24; }
+    #a4PosterSheet.theme-dark .qr-frame { border-color: #f59e0b; background: #ffffff; }
+    #a4PosterSheet.theme-dark .upi-id-pill { background: #1e293b; border-color: #f59e0b; color: #f8fafc; }
+    #a4PosterSheet.theme-dark .upi-id-pill span { color: #fbbf24; }
+    #a4PosterSheet.theme-dark .app-chip { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    #a4PosterSheet.theme-dark .poster-bottom { background: #020617; border-top-color: #334155; color: #cbd5e1; }
+
+    @media (max-width: 980px) {
+      .kb-workspace { grid-template-columns: 1fr; margin-top: 14px; }
+    }
+
+    @media (max-width: 640px) {
+      .g2 { grid-template-columns: 1fr; }
+      .theme-pills { grid-template-columns: repeat(2, 1fr); }
+      .preview-scroll-box { padding: 6px; }
+      #a4PosterSheet { min-height: auto; }
+      .poster-shop-name { font-size: 24px; }
+      #qrImageOut { width: 220px; height: 220px; }
+      .actions { width: 100%; }
+      .actions .btn-action { flex: 1; justify-content: center; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      body * { visibility: hidden !important; }
+      #a4PosterSheet, #a4PosterSheet * { visibility: visible !important; }
+      #a4PosterSheet {
+        position: fixed !important; left: 0 !important; top: 0 !important;
+        width: 100% !important; max-width: 100% !important; min-height: 276mm !important;
+        margin: 0 !important; box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-navbar">
+    <div class="nav-inner">
+      <div class="brand-title">
+        <h1>KaamKaj Bills</h1>
+        <span class="brand-tag">UPI QR Standee Poster A4</span>
+      </div>
+      <div class="nav-controls">
+        <div class="lang-picker">
+          <span>🌐 <span id="ui_lang_label">भाषा:</span></span>
+          <select id="sel_lang" onchange="changeLanguage(this.value)">
+            <option value="hi" selected>हिन्दी (Hindi)</option>
+            <option value="en">English</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="ur">اردو (Urdu)</option>
+          </select>
+        </div>
+        <button type="button" class="theme-btn" id="btn_theme" onclick="toggleTheme()">🌙 Dark</button>
+        <a href="index.html" class="nav-home-link">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Workspace -->
+  <main class="kb-workspace">
+
+    <!-- Left: Shop & UPI Controls -->
+    <section class="ctrl-card">
+      <div class="sec-badge" id="ui_sec_title">📱 दुकान UPI पेमेंट QR पोस्टर सेटअप</div>
+
+      <div class="fld">
+        <label id="lbl_theme">पोस्टर थीम चुनें (Poster Design Theme)</label>
+        <div class="theme-pills">
+          <button type="button" class="t-pill active" onclick="setPosterTheme('theme-blue', this)">🔵 Royal Blue</button>
+          <button type="button" class="t-pill" onclick="setPosterTheme('theme-gold', this)">🟡 Temple Gold</button>
+          <button type="button" class="t-pill" onclick="setPosterTheme('theme-green', this)">🟢 Emerald</button>
+          <button type="button" class="t-pill" onclick="setPosterTheme('theme-dark', this)">⚫ Luxury Dark</button>
+        </div>
+      </div>
+
+      <div class="fld">
+        <label id="lbl_shop">दुकान / कंपनी / व्यक्ति का नाम (Shop / Merchant Name)</label>
+        <input type="text" id="in_shop" placeholder="जैसे: श्री बालाजी जनरल स्टोर / Kalyani Electrical" oninput="onFieldInput()" />
+      </div>
+
+      <div class="fld">
+        <label id="lbl_upi">UPI ID (PhonePe / GPay / Paytm / BHIM UPI ID)</label>
+        <input type="text" id="in_upi" placeholder="जैसे: yourname@ybl या 98XXXXXXXX@okicici" oninput="onFieldInput()" />
+      </div>
+
+      <div class="g2">
+        <div class="fld">
+          <label id="lbl_tagline">सब-टाइटल / मोबाइल नंबर (वैकल्पिक)</label>
+          <input type="text" id="in_tagline" placeholder="जैसे: मो. 98XXXXXXXX • सभी पेमेंट स्वीकार" oninput="onFieldInput()" />
+        </div>
+        <div class="fld">
+          <label id="lbl_amt">फिक्स्ड राशि ₹ (वैकल्पिक - खाली छोड़ें)</label>
+          <input type="number" id="in_amt" placeholder="जैसे: 50 या खाली रखें" oninput="onFieldInput()" />
+        </div>
+      </div>
+
+      <div class="fld">
+        <label id="lbl_footer">नीचे का संदेश (Footer Note)</label>
+        <input type="text" id="in_footer" placeholder="भुगतान करने के बाद कृपया स्क्रीन दिखाएं • धन्यवाद!" oninput="onFieldInput()" />
+      </div>
+
+      <div class="form-footer-actions">
+        <span class="save-status" id="save_indicator">✓ Auto-saved locally</span>
+        <button type="button" class="btn-reset" onclick="resetForm()">🔄 Clear Form</button>
+      </div>
+    </section>
+
+    <!-- Right: Live A4 Poster Preview + Attached Print & HD PDF Buttons -->
+    <section class="preview-card">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar-title">📄 A4 Laminated Standee Poster Preview</div>
+        <div class="actions">
+          <button type="button" class="btn-action btn-print" id="btn_ui_print" onclick="printPosterDirect()">🖨️ Direct Print</button>
+          <button type="button" class="btn-action btn-pdf" id="btn_ui_pdf" onclick="downloadA4PDF()">📥 Download HD PDF</button>
+        </div>
+      </div>
+
+      <div class="preview-scroll-box">
+        <div id="a4PosterSheet" class="theme-blue">
+          <div class="poster-top">
+            <div class="poster-accept-pill" id="out_accept_pill">⚡ ALL UPI PAYMENTS ACCEPTED HERE</div>
+            <h2 class="poster-shop-name" id="out_shop_name">आपकी दुकान का नाम</h2>
+            <p class="poster-tagline" id="out_tagline">डिजिटल पेमेंट सुविधा उपलब्ध</p>
+          </div>
+
+          <div class="poster-mid">
+            <h3 class="scan-heading" id="out_scan_title">📲 SCAN &amp; PAY HERE</h3>
+            <div class="qr-frame">
+              <img id="qrImageOut" alt="UPI Payment QR Code" />
+              <div class="fixed-amt-badge" id="out_amt_badge">Pay ₹0</div>
+            </div>
+
+            <div class="upi-id-pill">
+              UPI ID: <span id="out_upi_text">yourname@upi</span>
+            </div>
+
+            <div class="apps-strip">
+              <span class="app-chip">🟣 PhonePe</span>
+              <span class="app-chip">🔵 Google Pay</span>
+              <span class="app-chip">💠 Paytm</span>
+              <span class="app-chip">🟠 BHIM UPI</span>
+              <span class="app-chip">🟢 Amazon Pay</span>
+            </div>
+          </div>
+
+          <div class="poster-bottom" id="out_footer_note">
+            भुगतान करने के बाद कृपया कन्फर्मेशन स्क्रीन दिखाएं • धन्यवाद!
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let curLang = 'hi';
+  let currentPosterTheme = 'theme-blue';
+  const STORAGE_KEY = 'kb_upi_poster_v1';
+
+  const I18N = {
+    hi: {
+      langLabel: "भाषा:", pdfBtn: "📥 HD PDF डाउनलोड", printBtn: "🖨️ सीधा प्रिंट करें",
+      secTitle: "📱 दुकान UPI पेमेंट QR पोस्टर सेटअप",
+      acceptPill: "⚡ यहाँ सभी UPI पेमेंट स्वीकार किए जाते हैं",
+      scanTitle: "📲 स्कैन करें और भुगतान करें (SCAN & PAY)",
+      defaultShop: "आपकी दुकान का नाम",
+      defaultTag: "तेज़ और सुरक्षित डिजिटल पेमेंट सुविधा",
+      defaultFooter: "भुगतान करने के बाद कृपया मोबाइल स्क्रीन दिखाएं • धन्यवाद!",
+      enterUpiAlert: "कृपया PDF डाउनलोड करने से पहले अपना सही UPI ID दर्ज करें।"
+    },
+    en: {
+      langLabel: "Language:", pdfBtn: "📥 Download HD PDF", printBtn: "🖨️ Direct Print",
+      secTitle: "📱 Shop UPI Payment QR Poster Setup",
+      acceptPill: "⚡ ALL UPI PAYMENTS ACCEPTED HERE",
+      scanTitle: "📲 SCAN & PAY HERE",
+      defaultShop: "YOUR SHOP / BUSINESS NAME",
+      defaultTag: "Fast & Secure Digital Payments Accepted",
+      defaultFooter: "Please show payment confirmation screen at the counter • Thank You!",
+      enterUpiAlert: "Please enter a valid UPI ID before downloading the PDF."
+    },
+    mr: {
+      langLabel: "भाषा:", pdfBtn: "📥 HD PDF डाउनलोड", printBtn: "🖨️ प्रिंट काढा",
+      secTitle: "📱 दुकान UPI पेमेंट QR पोस्टर सेटअप",
+      acceptPill: "⚡ येथे सर्व UPI पेमेंट स्वीकारले जातात",
+      scanTitle: "📲 स्कॅन करा आणि पेमेंट करा (SCAN & PAY)",
+      defaultShop: "तुमच्या दुकानाचे नाव",
+      defaultTag: "जलद आणि सुरक्षित डिजिटल पेमेंट सुविधा",
+      defaultFooter: "पेमेंट केल्यानंतर कृपया मोबाईल स्क्रीन दाखवा • धन्यवाद!",
+      enterUpiAlert: "कृपया PDF डाउनलोड करण्यापूर्वी तुमचा UPI ID टाका."
+    },
+    gu: {
+      langLabel: "ભાષા:", pdfBtn: "📥 HD PDF ડાઉનલોડ", printBtn: "🖨️ પ્રિન્ટ કરો",
+      secTitle: "📱 દુકાન UPI પેમેન્ટ QR પોસ્ટર સેટઅપ",
+      acceptPill: "⚡ અહીં બધા UPI પેમેન્ટ સ્વીકારવામાં આવે છે",
+      scanTitle: "📲 સ્કેન કરો અને પેમેન્ટ કરો (SCAN & PAY)",
+      defaultShop: "તમારી દુકાનનું નામ",
+      defaultTag: "ઝડપી અને સુરક્ષિત ડિજિટલ પેમેન્ટ સુવિધા",
+      defaultFooter: "પેમેન્ટ કર્યા પછી કૃપા કરીને સ્ક્રીન બતાવો • આભાર!",
+      enterUpiAlert: "કૃપા કરીને PDF ડાઉનલોડ કરતા પહેલા તમારું UPI ID દાખલ કરો."
+    },
+    bn: {
+      langLabel: "ভাষা:", pdfBtn: "📥 HD PDF ডাউনলোড", printBtn: "🖨️ প্রিন্ট করুন",
+      secTitle: "📱 দোকান UPI পেমেন্ট QR পোস্টার সেটআপ",
+      acceptPill: "⚡ এখানে সমস্ত UPI পেমেন্ট গ্রহণ করা হয়",
+      scanTitle: "📲 স্ক্যান করুন এবং পেমেন্ট করুন (SCAN & PAY)",
+      defaultShop: "আপনার দোকানের নাম",
+      defaultTag: "দ্রুত ও নিরাপদ ডিজিটাল পেমেন্ট সুবিধা",
+      defaultFooter: "পেমেন্ট করার পর অনুগ্রহ করে স্ক্রিন দেখান • ধন্যবাদ!",
+      enterUpiAlert: "PDF ডাউনলোড করার আগে অনুগ্রহ করে আপনার UPI ID লিখুন।"
+    },
+    ta: {
+      langLabel: "மொழி:", pdfBtn: "📥 HD PDF பதிவிறக்கு", printBtn: "🖨️ அச்சிடுக",
+      secTitle: "📱 கடை UPI QR போஸ்டர் அமைப்பு",
+      acceptPill: "⚡ இங்கு அனைத்து UPI கட்டணங்களும் ஏற்கப்படும்",
+      scanTitle: "📲 ஸ்கேன் செய்து பணம் செலுத்தவும் (SCAN & PAY)",
+      defaultShop: "உங்கள் கடையின் பெயர்",
+      defaultTag: "விரைவான மற்றும் பாதுகாப்பான டிஜிட்டல் கட்டணம்",
+      defaultFooter: "பணம் செலுத்திய பிறகு திரையைக் காட்டவும் • நன்றி!",
+      enterUpiAlert: "PDF பதிவிறக்கும் முன் உங்கள் UPI ID-ஐ உள்ளிடவும்."
+    },
+    te: {
+      langLabel: "భాష:", pdfBtn: "📥 HD PDF డౌన్‌లోడ్", printBtn: "🖨️ ప్రింట్ చేయండి",
+      secTitle: "📱 షాప్ UPI QR పోస్టర్ సెటప్",
+      acceptPill: "⚡ ఇక్కడ అన్ని UPI చెల్లింపులు అంగీకరించబడతాయి",
+      scanTitle: "📲 స్కాన్ చేసి చెల్లించండి (SCAN & PAY)",
+      defaultShop: "మీ షాప్ పేరు",
+      defaultTag: "వేగవంతమైన మరియు సురక్షితమైన డిజిటల్ చెల్లింపులు",
+      defaultFooter: "చెల్లింపు తర్వాత దయచేసి స్క్రీన్ చూపించండి • ధన్యవాదాలు!",
+      enterUpiAlert: "PDF డౌన్‌లోడ్ చేసే ముందు దయచేసి మీ UPI ID నమోదు చేయండి."
+    },
+    kn: {
+      langLabel: "ಭಾಷೆ:", pdfBtn: "📥 HD PDF ಡೌನ್‌ಲೋಡ್", printBtn: "🖨️ ಪ್ರಿಂಟ್ ಮಾಡಿ",
+      secTitle: "📱 ಅಂಗಡಿ UPI QR ಪೋಸ್ಟರ್ ಸೆಟಪ್",
+      acceptPill: "⚡ ಇಲ್ಲಿ ಎಲ್ಲಾ UPI ಪಾವತಿಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ",
+      scanTitle: "📲 ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಮತ್ತು ಪಾವತಿಸಿ (SCAN & PAY)",
+      defaultShop: "ನಿಮ್ಮ ಅಂಗಡಿಯ ಹೆಸರು",
+      defaultTag: "ವೇಗವಾದ ಮತ್ತು ಸುರಕ್ಷಿತ ಡಿಜಿಟಲ್ ಪಾವತಿ",
+      defaultFooter: "ಪಾವತಿಸಿದ ನಂತರ ದಯವಿಟ್ಟು ಪರದೆಯನ್ನು ತೋರಿಸಿ • ಧನ್ಯವಾದಗಳು!",
+      enterUpiAlert: "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ UPI ID ನಮೂದಿಸಿ."
+    },
+    ml: {
+      langLabel: "ഭാഷ:", pdfBtn: "📥 HD PDF ഡൗൺലോഡ്", printBtn: "🖨️ പ്രിന്റ് ചെയ്യുക",
+      secTitle: "📱 ഷോപ്പ് UPI QR പോസ്റ്റർ സെറ്റപ്പ്",
+      acceptPill: "⚡ ഇവിടെ എല്ലാ UPI പേയ്‌മെന്റുകളും സ്വീകരിക്കുന്നതാണ്",
+      scanTitle: "📲 സ്കാൻ ചെയ്ത് പണമടയ്ക്കുക (SCAN & PAY)",
+      defaultShop: "നിങ്ങളുടെ കടയുടെ പേര്",
+      defaultTag: "വേഗതയേറിയതും സുരക്ഷിതവുമായ ഡിജിറ്റൽ പേയ്‌മെന്റ്",
+      defaultFooter: "പണമടച്ച ശേഷം ദയവായി സ്ക്രീൻ കാണിക്കുക • നന്ദി!",
+      enterUpiAlert: "PDF ഡൗൺലോഡ് ചെയ്യുന്നതിന് മുമ്പ് നിങ്ങളുടെ UPI ID നൽകുക."
+    },
+    pa: {
+      langLabel: "ਭਾਸ਼ਾ:", pdfBtn: "📥 HD PDF ਡਾਊਨਲੋਡ", printBtn: "🖨️ ਪ੍ਰਿੰਟ ਕਰੋ",
+      secTitle: "📱 ਦੁਕਾਨ UPI QR ਪੋਸਟਰ ਸੈੱਟਅੱਪ",
+      acceptPill: "⚡ ਇੱਥੇ ਸਾਰੇ UPI ਭੁਗਤਾਨ ਸਵੀਕਾਰ ਕੀਤੇ ਜਾਂਦੇ ਹਨ",
+      scanTitle: "📲 ਸਕੈਨ ਕਰੋ ਅਤੇ ਭੁਗਤਾਨ ਕਰੋ (SCAN & PAY)",
+      defaultShop: "ਤੁਹਾਡੀ ਦੁਕਾਨ ਦਾ ਨਾਮ",
+      defaultTag: "ਤੇਜ਼ ਅਤੇ ਸੁਰੱਖਿਅਤ ਡਿਜੀਟਲ ਭੁਗਤਾਨ ਸਹੂਲਤ",
+      defaultFooter: "ਭੁਗਤਾਨ ਕਰਨ ਤੋਂ ਬਾਅਦ ਕਿਰਪਾ ਕਰਕੇ ਸਕ੍ਰੀਨ ਦਿਖਾਓ • ਧੰਨਵਾਦ!",
+      enterUpiAlert: "ਕਿਰਪਾ ਕਰਕੇ PDF ਡਾਊਨਲੋਡ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣਾ UPI ID ਦਰਜ ਕਰੋ।"
+    },
+    or: {
+      langLabel: "ଭାଷା:", pdfBtn: "📥 HD PDF ଡାଉନଲୋଡ୍", printBtn: "🖨️ ପ୍ରିଣ୍ଟ କରନ୍ତୁ",
+      secTitle: "📱 ଦୋକାନ UPI QR ପୋଷ୍ଟର ସେଟଅପ୍",
+      acceptPill: "⚡ ଏଠାରେ ସମସ୍ତ UPI ପେମେଣ୍ଟ ଗ୍ରହଣ କରାଯାଏ",
+      scanTitle: "📲 ସ୍କାନ୍ କରନ୍ତୁ ଏବଂ ପେମେଣ୍ଟ କରନ୍ତୁ (SCAN & PAY)",
+      defaultShop: "ଆପଣଙ୍କ ଦୋକାନର ନାମ",
+      defaultTag: "ଦ୍ରୁତ ଓ ସୁରକ୍ଷିତ ଡିଜିଟାଲ୍ ପେମେଣ୍ଟ ସୁବିଧା",
+      defaultFooter: "ପେମେଣ୍ଟ କରିବା ପରେ ଦୟାକରି ସ୍କ୍ରିନ୍ ଦେଖାନ୍ତୁ • ଧନ୍ୟବାଦ!",
+      enterUpiAlert: "PDF ଡାଉନଲୋଡ୍ କରିବା ପୂର୍ବରୁ ଦୟାକରି ଆପଣଙ୍କ UPI ID ଦିଅନ୍ତୁ।"
+    },
+    ur: {
+      langLabel: "زبان:", pdfBtn: "📥 HD PDF ڈاؤن لوڈ", printBtn: "🖨️ پرنٹ کریں",
+      secTitle: "📱 دکان UPI پیمنٹ QR پوسٹر سیٹ اپ",
+      acceptPill: "⚡ یہاں تمام UPI ادائیگیاں قبول کی جاتی ہیں",
+      scanTitle: "📲 اسکین کریں اور ادائیگی کریں (SCAN & PAY)",
+      defaultShop: "آپ کی دکان کا نام",
+      defaultTag: "تیز اور محفوظ ڈیجیٹل ادائیگی کی سہولت",
+      defaultFooter: "ادائیگی کے بعد براہ کرم موبائل اسکرین دکھائیں • شکریہ!",
+      enterUpiAlert: "براہ کرم پی ڈی ایف ڈاؤن لوڈ کرنے سے پہلے اپنا UPI ID درج کریں۔"
+    }
+  };
+
+  function t(key) {
+    const obj = I18N[curLang] || I18N['hi'];
+    return obj[key] || I18N['hi'][key] || '';
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    $('btn_theme').innerText = isDark ? '☀️ Light' : '🌙 Dark';
+    localStorage.setItem('kb_theme', isDark ? 'dark' : 'light');
+  }
+
+  function setPosterTheme(themeClass, btn) {
+    currentPosterTheme = themeClass;
+    const poster = $('a4PosterSheet');
+    poster.className = themeClass;
+    document.querySelectorAll('.t-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    saveLocally();
+  }
+
+  function changeLanguage(lang) {
+    curLang = lang;
+    document.documentElement.dir = (lang === 'ur') ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang;
+
+    $('ui_lang_label').innerText = t('langLabel');
+    $('btn_ui_pdf').innerText = t('pdfBtn');
+    $('btn_ui_print').innerText = t('printBtn');
+    $('ui_sec_title').innerText = t('secTitle');
+    $('out_accept_pill').innerText = t('acceptPill');
+    $('out_scan_title').innerText = t('scanTitle');
+
+    renderPoster();
+  }
+
+  function onFieldInput() {
+    saveLocally();
+    renderPoster();
+  }
+
+  function saveLocally() {
+    try {
+      const payload = {
+        shop: $('in_shop').value,
+        upi: $('in_upi').value,
+        tagline: $('in_tagline').value,
+        amt: $('in_amt').value,
+        footer: $('in_footer').value,
+        theme: currentPosterTheme
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const ind = $('save_indicator');
+      ind.innerText = '✓ Saved';
+      setTimeout(() => { ind.innerText = '✓ Auto-saved locally'; }, 900);
+    } catch (e) {}
+  }
+
+  function loadLocally() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved.shop) $('in_shop').value = saved.shop;
+      if (saved.upi) $('in_upi').value = saved.upi;
+      if (saved.tagline) $('in_tagline').value = saved.tagline;
+      if (saved.amt) $('in_amt').value = saved.amt;
+      if (saved.footer) $('in_footer').value = saved.footer;
+      if (saved.theme) {
+        currentPosterTheme = saved.theme;
+        $('a4PosterSheet').className = saved.theme;
+        document.querySelectorAll('.t-pill').forEach(p => {
+          p.classList.toggle('active', p.getAttribute('onclick').includes(saved.theme));
+        });
+      }
+    } catch (e) {}
+  }
+
+  function resetForm() {
+    ['in_shop', 'in_upi', 'in_tagline', 'in_amt', 'in_footer'].forEach(id => $(id).value = '');
+    localStorage.removeItem(STORAGE_KEY);
+    renderPoster();
+  }
+
+  function renderPoster() {
+    const shopRaw = $('in_shop').value.trim();
+    const upiRaw = $('in_upi').value.trim();
+    const tagRaw = $('in_tagline').value.trim();
+    const amtRaw = parseFloat($('in_amt').value);
+    const footRaw = $('in_footer').value.trim();
+
+    const shopDisplay = shopRaw || t('defaultShop');
+    const upiDisplay = upiRaw || 'yourname@upi';
+
+    $('out_shop_name').innerText = shopDisplay;
+    $('out_tagline').innerText = tagRaw || t('defaultTag');
+    $('out_upi_text').innerText = upiDisplay;
+    $('out_footer_note').innerText = footRaw || t('defaultFooter');
+
+    // Construct official NPCI UPI deep-link URI
+    let upiUri = `upi://pay?pa=${encodeURIComponent(upiDisplay)}&pn=${encodeURIComponent(shopDisplay)}&cu=INR`;
+    const amtBadge = $('out_amt_badge');
+    if (!isNaN(amtRaw) && amtRaw > 0) {
+      upiUri += `&am=${amtRaw.toFixed(2)}`;
+      amtBadge.style.display = 'inline-block';
+      amtBadge.innerText = `Fixed Amount: ₹${amtRaw.toLocaleString('en-IN')}`;
+    } else {
+      amtBadge.style.display = 'none';
+    }
+
+    // Generate crisp QR via QRious (renders directly into dataURL for reliable html2canvas capture)
+    if (typeof QRious !== 'undefined') {
+      const qr = new QRious({
+        value: upiUri,
+        size: 520,
+        level: 'H',
+        background: '#ffffff',
+        foreground: '#0f172a'
+      });
+      $('qrImageOut').src = qr.toDataURL('image/png');
+    } else {
+      $('qrImageOut').src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(upiUri)}`;
+    }
+  }
+
+  /* ==================== PROVEN A4 PDF EXPORT (VISIBLE OVERLAY + RELATIVE STAGING) ==================== */
+  async function downloadA4PDF() {
+    const btn = document.querySelector('.actions .btn-pdf');
+    const originalButtonText = btn ? btn.textContent : '';
+    const source = $('a4PosterSheet');
+    const upiVal = $('in_upi').value.trim();
+
+    if (!upiVal || !upiVal.includes('@')) {
+      alert(t('enterUpiAlert'));
+      $('in_upi').focus();
+      return;
+    }
+
+    if (typeof html2pdf === 'undefined') {
+      alert('PDF library is unavailable. Please check your internet connection and try again.');
+      return;
+    }
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Generating PDF...';
+    }
+
+    const PDF_WIDTH = 680;
+    const clone = source.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.dir = document.documentElement.dir || 'ltr';
+
+    // Remove duplicate IDs inside clone
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+
+    clone.style.cssText = [
+      `width:${PDF_WIDTH}px`,
+      `max-width:${PDF_WIDTH}px`,
+      `min-width:${PDF_WIDTH}px`,
+      'min-height:960px',
+      'margin:0',
+      'box-shadow:none',
+      'box-sizing:border-box',
+      'overflow:visible'
+    ].join(';');
+
+    const exportStyle = document.createElement('style');
+    exportStyle.textContent = `
+      .pdf-export-sheet, .pdf-export-sheet * { box-sizing:border-box !important; }
+      .pdf-export-sheet .poster-shop-name { font-size:30px !important; }
+      .pdf-export-sheet .scan-heading { font-size:22px !important; }
+      .pdf-export-sheet img { width:275px !important; height:275px !important; }
+      .pdf-export-sheet .upi-id-pill { font-size:16px !important; }
+    `;
+    clone.classList.add('pdf-export-sheet');
+
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;background:#ffffff;z-index:999999;overflow:auto;margin:0;padding:0;';
+
+    const staging = document.createElement('div');
+    staging.style.cssText = `position:relative;top:0;left:0;width:${PDF_WIDTH}px;min-width:${PDF_WIDTH}px;margin:0;padding:0;background:#ffffff;`;
+    staging.appendChild(clone);
+    overlay.appendChild(staging);
+    document.head.appendChild(exportStyle);
+    document.body.appendChild(overlay);
+
+    const shopClean = ($('in_shop').value.trim() || 'Shop').replace(/[^a-zA-Z0-9-_]/g, '_');
+    const filename = `KaamKaj_UPI_Poster_${shopClean}.pdf`;
+
+    try {
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 150)));
+
+      await html2pdf().set({
+        margin: [8, 10, 8, 10],
+        filename,
+        image: { type: 'png', quality: 1.0 },
+        html2canvas: {
+          scale: 3,
+          useCORS: true,
+          letterRendering: true,
+          scrollX: 0,
+          scrollY: 0,
+          x: 0,
+          y: 0,
+          width: PDF_WIDTH,
+          windowWidth: PDF_WIDTH,
+          backgroundColor: '#ffffff'
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }
+      }).from(staging).save();
+    } catch (error) {
+      console.error('UPI Poster PDF export failed:', error);
+      alert('PDF generate नहीं हो पाया। कृपया दोबारा प्रयास करें या Direct Print में Save as PDF चुनें।');
+    } finally {
+      overlay.remove();
+      exportStyle.remove();
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalButtonText || t('pdfBtn');
+      }
+    }
+  }
+
+  function printPosterDirect() {
+    window.focus();
+    window.print();
+  }
+
+  window.onload = function() {
+    if (localStorage.getItem('kb_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      $('btn_theme').innerText = '☀️ Light';
+    }
+    loadLocally();
+    renderPoster();
+  };
+</script>
+
+</body>
+</html>
