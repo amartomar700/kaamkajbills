@@ -322,9 +322,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .support-lead{margin:0 0 12px;color:var(--primary-strong);font-size:13px;font-weight:800;line-height:1.55}
 .support-copy,.request-copy{max-width:590px;margin:0 auto 17px;color:var(--muted);font-size:12.5px;line-height:1.75}
 .upi-box{width:100%;max-width:420px;margin:0 auto;padding:15px;border:1.5px dashed var(--primary);border-radius:15px;background:var(--primary-soft)}
-.qr-card{padding:13px;margin-bottom:11px;border:1px solid var(--line-strong);border-radius:11px;background:#fff;box-shadow:0 3px 9px rgba(0,0,0,.04)}
-.qr-card img{display:block;width:175px;height:175px;max-width:100%;margin:auto;border-radius:6px;object-fit:contain}
-.qr-title{margin-top:9px;color:#0f172a;font-size:12px;font-weight:850}.qr-subtitle{margin-top:3px;color:#64748b;font-size:10px}
+.-card{padding:13px;margin-bottom:11px;border:1px solid var(--line-strong);border-radius:11px;background:#fff;box-shadow:0 3px 9px rgba(0,0,0,.04)}
+.-card img{display:block;width:175px;height:175px;max-width:100%;margin:auto;border-radius:6px;object-fit:contain}
+.-title{margin-top:9px;color:#0f172a;font-size:12px;font-weight:850}.-subtitle{margin-top:3px;color:#64748b;font-size:10px}
 .upi-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 10px;margin-bottom:10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-solid)}
 .upi-value{min-width:0;color:var(--ink);font-size:12px;font-weight:800;overflow-wrap:anywhere}.upi-value code{color:var(--primary-strong);font-size:13px;font-weight:900}
 .btn-copy-upi{padding:6px 10px;border:1px solid #7dd3fc;border-radius:7px;background:#e0f2fe;color:#075985;font-size:10.5px;font-weight:900;cursor:pointer;white-space:nowrap}
@@ -359,7 +359,7 @@ footer p{margin:6px 0}footer strong{color:#e2e8f0}footer a{color:#fbbf24;text-de
 :root[data-theme="dark"] .section-badge-green{background:rgba(22,163,74,.15);border-color:rgba(74,222,128,.35);color:#86efac}
 :root[data-theme="dark"] .section-badge-blue{background:rgba(14,165,233,.16);border-color:rgba(56,189,248,.35);color:#7dd3fc}
 :root[data-theme="dark"] .tag-free{color:#86efac;background:rgba(22,163,74,.12);border-color:rgba(74,222,128,.25)}
-:root[data-theme="dark"] .qr-card{border-color:#d6deea}
+:root[data-theme="dark"] .-card{border-color:#d6deea}
 :root[dir="rtl"] .brand-text{text-align:right}
 :root[dir="rtl"] .search-box input{padding:0 18px 0 52px}
 :root[dir="rtl"] .search-icon{inset-inline-end:auto;inset-inline-start:17px}
@@ -454,9 +454,12 @@ footer p{margin:6px 0}footer strong{color:#e2e8f0}footer a{color:#fbbf24;text-de
         <p class="support-lead" data-i18n="supportLead">KaamKaj Bills पर सभी टूल्स और पेपरवर्क हमेशा सभी के लिए बिल्कुल FREE हैं!</p>
         <p class="support-copy" data-i18n="supportCopy">इस प्लेटफॉर्म का इस्तेमाल करने के लिए कोई फीस या सब्सक्रिप्शन चार्ज नहीं है। अगर हमारी सेवा से आपके व्यापार या काम-काज में मदद मिली है, तो आप अपनी इच्छा से छोटा-सा योगदान दे सकते हैं। आपका सहयोग सर्वर खर्च और नई सुविधाएँ तैयार करने में उपयोगी होगा।</p>
         <div class="upi-box">
-          <div class="qr-card">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=upi%3A%2F%2Fpay%3Fpa%3Damartomar1982%40ybl%26pn%3DKaamKaj%20Bills%26cu%3DINR" alt="KaamKaj Bills UPI QR Code" width="175" height="175" loading="lazy">
-            <div class="qr-title" data-i18n="qrTitle">Scan with Any UPI App</div><div class="qr-subtitle">PhonePe • Google Pay • Paytm • BHIM UPI</div>
+         <div class="qr-card">
+            <div style="font-size:15px; font-weight:950; color:#0284c7; letter-spacing:0.3px; margin-bottom:8px;">KaamKaj Bills</div>
+            <img src="upi.png" alt="KaamKaj Bills UPI QR Code" width="175" height="175" loading="lazy">
+            <div style="font-size:13.5px; font-weight:900; color:#0f172a; margin-top:8px;">Amar Singh Tomar</div>
+            <div class="qr-title" data-i18n="qrTitle" style="margin-top:4px; font-size:11px; color:#334155;">Scan with Any UPI App</div>
+            <div class="qr-subtitle">PhonePe • Google Pay • Paytm • BHIM UPI</div>
           </div>
           <div class="upi-row"><div class="upi-value">UPI ID: <code id="upiIdText">amartomar1982@ybl</code></div><button type="button" id="copyUpiBtn" class="btn-copy-upi" onclick="copyUpiId()" data-i18n="copy">📋 Copy</button></div>
           <a href="upi://pay?pa=amartomar1982@ybl&amp;pn=KaamKaj%20Bills&amp;cu=INR" class="btn-pay-upi" data-i18n="payUpi">📲 Pay via UPI App (PhonePe / GPay / Paytm)</a>
