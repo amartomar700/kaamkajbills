@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPI QR Code & Shop Poster Maker A4 (1-10 Copies | 12 Languages) | KaamKaj Bills</title>
-  <meta name="description" content="Apni dukan ya office ke liye Scan & Pay Here wala A4 UPI Payment QR Standee Poster (1, 2, 3, 4, 6, 8, 10 copies on A4) banayein - KaamKaj Bills." />
+  <title>UPI QR Code & Shop Poster Maker A4 (1-10 Copies | Auto Portrait/Landscape) | KaamKaj Bills</title>
+  <meta name="description" content="Apni dukan ya office ke liye Scan & Pay Here wala A4 UPI Payment QR Standee Poster (1, 2, 3, 4, 6, 8, 10 copies on A4 Portrait/Landscape) banayein - KaamKaj Bills." />
 
   <!-- Crisp Indic, Latin & Urdu Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,11 @@
   <!-- QRious & html2pdf.js 0.10.1 Bundle -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Dynamic Print Page Orientation Style -->
+  <style id="dynamicPrintPageStyle">
+    @page { size: A4 portrait; margin: 6mm; }
+  </style>
 
   <style>
     :root {
@@ -70,7 +75,7 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
     }
     .nav-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -140,11 +145,11 @@
 
     /* Main Workspace Layout */
     .kb-workspace {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 20px auto;
       padding: 0 14px 40px;
       display: grid;
-      grid-template-columns: 1fr 1.12fr;
+      grid-template-columns: 0.92fr 1.18fr;
       gap: 22px;
       align-items: start;
     }
@@ -199,7 +204,7 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .c-pill {
       padding: 9px 4px;
@@ -218,6 +223,31 @@
       border-color: #10b981;
       background: #dcfce7;
       color: #065f46;
+    }
+
+    /* Orientation Switch Pills */
+    .orient-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .o-pill {
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.18s;
+    }
+    .o-pill.active {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      color: #92400e;
     }
 
     /* Theme Selector Pills */
@@ -292,9 +322,21 @@
       border-bottom: 1.5px solid var(--border);
     }
     .preview-toolbar-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .orient-chip {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
     }
     .actions {
       display: flex;
@@ -318,7 +360,7 @@
     .btn-pdf { background: var(--emerald); box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25); }
     .btn-print { background: var(--accent); box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25); }
 
-    /* ==================== A4 SHEET & MULTI-COPY GRID SYSTEM ==================== */
+    /* ==================== A4 SHEET (PORTRAIT & LANDSCAPE) ==================== */
     .preview-scroll-box {
       width: 100%;
       background: #cbd5e1;
@@ -329,27 +371,57 @@
 
     #a4PosterSheet {
       background: #ffffff;
-      width: 100%;
-      max-width: 720px;
-      min-height: 980px;
       margin: 0 auto;
       padding: 10px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
       display: grid;
       gap: 10px;
       box-sizing: border-box;
+      transition: width 0.2s, min-height 0.2s;
     }
 
-    /* Grid Configurations for 1, 2, 3, 4, 6, 8, 10 Copies */
-    #a4PosterSheet.copies-1 { grid-template-columns: 1fr; grid-template-rows: 1fr; padding: 0; gap: 0; }
-    #a4PosterSheet.copies-2 { grid-template-columns: 1fr; grid-template-rows: repeat(2, 1fr); }
-    #a4PosterSheet.copies-3 { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
-    #a4PosterSheet.copies-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-    #a4PosterSheet.copies-6 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
-    #a4PosterSheet.copies-8 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); gap: 8px; padding: 8px; }
-    #a4PosterSheet.copies-10 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); gap: 6px; padding: 8px; }
+    /* Portrait A4 Aspect Ratio */
+    #a4PosterSheet.orient-portrait {
+      width: 100%;
+      max-width: 680px;
+      min-height: 960px;
+    }
 
-    /* Single Poster Card Unit */
+    /* Landscape A4 Aspect Ratio */
+    #a4PosterSheet.orient-landscape {
+      width: 100%;
+      max-width: 960px;
+      min-height: 680px;
+    }
+
+    /* ==================== SMART GRID LAYOUTS FOR 1, 2, 3, 4, 6, 8, 10 COPIES ==================== */
+    /* 1 Copy */
+    #a4PosterSheet.copies-1 { grid-template-columns: 1fr; grid-template-rows: 1fr; padding: 0; gap: 0; }
+
+    /* 2 Copies: Landscape -> 2 side-by-side vertical standees | Portrait -> 2 stacked */
+    #a4PosterSheet.orient-landscape.copies-2 { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
+    #a4PosterSheet.orient-portrait.copies-2 { grid-template-columns: 1fr; grid-template-rows: repeat(2, 1fr); }
+
+    /* 3 Copies: Landscape -> 3 side-by-side table tents | Portrait -> 3 stacked */
+    #a4PosterSheet.orient-landscape.copies-3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; gap: 8px; padding: 8px; }
+    #a4PosterSheet.orient-portrait.copies-3 { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; padding: 8px; }
+
+    /* 4 Copies: 2x2 Grid */
+    #a4PosterSheet.copies-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px; padding: 10px; }
+
+    /* 6 Copies: Landscape -> 3 cols x 2 rows (vertical cards) | Portrait -> 2 cols x 3 rows */
+    #a4PosterSheet.orient-landscape.copies-6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; padding: 8px; }
+    #a4PosterSheet.orient-portrait.copies-6 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px; padding: 8px; }
+
+    /* 8 Copies: Portrait -> 2 cols x 4 rows (horizontal stickers) | Landscape -> 4 cols x 2 rows */
+    #a4PosterSheet.orient-portrait.copies-8 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); gap: 8px; padding: 8px; }
+    #a4PosterSheet.orient-landscape.copies-8 { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; padding: 8px; }
+
+    /* 10 Copies: Portrait -> 2 cols x 5 rows (horizontal stickers) | Landscape -> 5 cols x 2 rows */
+    #a4PosterSheet.orient-portrait.copies-10 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); gap: 6px; padding: 8px; }
+    #a4PosterSheet.orient-landscape.copies-10 { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6px; padding: 8px; }
+
+    /* ==================== SINGLE POSTER CARD UNIT ==================== */
     .qr-poster-unit {
       background: #ffffff;
       border-radius: 12px;
@@ -375,24 +447,24 @@
     .poster-top {
       background: linear-gradient(135deg, #0b172b 0%, #0284c7 100%);
       color: #ffffff;
-      padding: 28px 20px 24px;
+      padding: 26px 18px 22px;
     }
     .poster-accept-pill {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
       border: 1.5px solid rgba(255, 255, 255, 0.45);
       color: #fde68a;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 5px 16px;
+      padding: 5px 15px;
       border-radius: 999px;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
     .poster-shop-name {
       margin: 0;
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 900;
       line-height: 1.22;
       word-break: break-word;
@@ -405,7 +477,7 @@
     }
 
     .poster-mid {
-      padding: 20px 16px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -413,11 +485,11 @@
       flex: 1;
     }
     .scan-heading {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: #0f172a;
       margin: 0 0 14px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
     }
     .qr-frame {
@@ -430,18 +502,18 @@
       align-items: center;
     }
     .qr-img-el {
-      width: 270px;
-      height: 270px;
+      width: 265px;
+      height: 265px;
       display: block;
     }
     .fixed-amt-badge {
-      margin-top: 10px;
+      margin-top: 8px;
       background: #fef3c7;
       color: #92400e;
       border: 1.5px solid #f59e0b;
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
     }
     .upi-id-pill {
@@ -450,7 +522,7 @@
       border: 1.5px dashed #64748b;
       padding: 8px 16px;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #0f172a;
       word-break: break-all;
@@ -458,19 +530,19 @@
     .upi-id-pill span {
       color: #0284c7;
       font-family: monospace;
-      font-size: 17px;
+      font-size: 16.5px;
     }
     .apps-strip {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .app-chip {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 7px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
@@ -479,75 +551,124 @@
     .poster-bottom {
       background: #f8fafc;
       border-top: 1.5px solid #e2e8f0;
-      padding: 12px 14px;
-      font-size: 12px;
+      padding: 11px 14px;
+      font-size: 11.5px;
       color: #475569;
       font-weight: 700;
     }
 
-    /* ==================== RESPONSIVE SCALING FOR 2, 3, 4, 6, 8, 10 COPIES ==================== */
-    /* 2 Copies (2x1) */
-    .copies-2 .poster-top { padding: 14px 14px 12px; }
-    .copies-2 .poster-accept-pill { font-size: 10px; padding: 3px 12px; margin-bottom: 6px; }
-    .copies-2 .poster-shop-name { font-size: 21px; }
-    .copies-2 .poster-tagline { font-size: 11.5px; margin-top: 3px; }
-    .copies-2 .poster-mid { padding: 10px 12px; }
-    .copies-2 .scan-heading { font-size: 15px; margin-bottom: 8px; }
-    .copies-2 .qr-frame { padding: 9px; border-radius: 12px; }
-    .copies-2 .qr-img-el { width: 155px; height: 155px; }
-    .copies-2 .upi-id-pill { margin-top: 8px; padding: 5px 12px; font-size: 13px; }
-    .copies-2 .upi-id-pill span { font-size: 14px; }
-    .copies-2 .apps-strip { margin-top: 8px; gap: 6px; }
-    .copies-2 .app-chip { font-size: 10px; padding: 3px 8px; }
-    .copies-2 .poster-bottom { padding: 7px 10px; font-size: 10.5px; }
+    /* ==================== PROPORTION TUNING PER COPY COUNT ==================== */
+    /* 1 Copy Landscape */
+    .orient-landscape.copies-1 .poster-top { padding: 16px 20px; }
+    .orient-landscape.copies-1 .poster-shop-name { font-size: 26px; }
+    .orient-landscape.copies-1 .poster-mid { flex-direction: row; gap: 36px; padding: 16px 28px; }
+    .orient-landscape.copies-1 .qr-img-el { width: 250px; height: 250px; }
 
-    /* 3 Copies (3x1) */
-    .copies-3 .poster-top { padding: 9px 12px; }
-    .copies-3 .poster-accept-pill { display: none; }
-    .copies-3 .poster-shop-name { font-size: 17px; }
-    .copies-3 .poster-tagline { font-size: 10.5px; margin-top: 2px; }
-    .copies-3 .poster-mid { padding: 7px 10px; flex-direction: row; gap: 16px; }
-    .copies-3 .scan-heading { font-size: 13px; margin-bottom: 4px; }
-    .copies-3 .qr-frame { padding: 6px; border-radius: 10px; border-width: 2px; }
-    .copies-3 .qr-img-el { width: 118px; height: 118px; }
-    .copies-3 .upi-id-pill { margin-top: 6px; padding: 4px 10px; font-size: 12px; }
-    .copies-3 .upi-id-pill span { font-size: 12.5px; }
-    .copies-3 .apps-strip { margin-top: 6px; gap: 4px; }
-    .copies-3 .app-chip { font-size: 9px; padding: 2px 6px; }
-    .copies-3 .poster-bottom { padding: 5px 8px; font-size: 9.5px; }
+    /* 2 Copies (Landscape 2x1 Vertical Standees) */
+    .orient-landscape.copies-2 .poster-top { padding: 18px 14px 16px; }
+    .orient-landscape.copies-2 .poster-accept-pill { font-size: 10.5px; padding: 4px 12px; margin-bottom: 8px; }
+    .orient-landscape.copies-2 .poster-shop-name { font-size: 22px; }
+    .orient-landscape.copies-2 .poster-tagline { font-size: 12px; }
+    .orient-landscape.copies-2 .poster-mid { padding: 14px 12px; }
+    .orient-landscape.copies-2 .scan-heading { font-size: 17px; margin-bottom: 10px; }
+    .orient-landscape.copies-2 .qr-frame { padding: 11px; border-radius: 14px; }
+    .orient-landscape.copies-2 .qr-img-el { width: 205px; height: 205px; }
+    .orient-landscape.copies-2 .upi-id-pill { margin-top: 12px; padding: 6px 12px; font-size: 13.5px; }
+    .orient-landscape.copies-2 .upi-id-pill span { font-size: 14.5px; }
+    .orient-landscape.copies-2 .apps-strip { margin-top: 10px; gap: 5px; }
+    .orient-landscape.copies-2 .app-chip { font-size: 10px; padding: 4px 8px; }
+    .orient-landscape.copies-2 .poster-bottom { padding: 9px 10px; font-size: 10.5px; }
 
-    /* 4 Copies (2x2) */
-    .copies-4 .poster-top { padding: 14px 10px 12px; }
-    .copies-4 .poster-accept-pill { font-size: 9.5px; padding: 3px 10px; margin-bottom: 6px; }
-    .copies-4 .poster-shop-name { font-size: 18px; }
-    .copies-4 .poster-tagline { font-size: 10.5px; margin-top: 3px; }
-    .copies-4 .poster-mid { padding: 10px 8px; }
-    .copies-4 .scan-heading { font-size: 13.5px; margin-bottom: 8px; }
-    .copies-4 .qr-frame { padding: 8px; border-radius: 12px; border-width: 2.5px; }
-    .copies-4 .qr-img-el { width: 150px; height: 150px; }
-    .copies-4 .upi-id-pill { margin-top: 8px; padding: 5px 10px; font-size: 12px; }
-    .copies-4 .upi-id-pill span { font-size: 12.5px; }
-    .copies-4 .apps-strip { margin-top: 8px; gap: 4px; }
-    .copies-4 .app-chip { font-size: 9px; padding: 2px 6px; }
-    .copies-4 .poster-bottom { padding: 6px 8px; font-size: 9.5px; }
+    /* 2 Copies (Portrait 1x2) */
+    .orient-portrait.copies-2 .poster-top { padding: 12px 14px; }
+    .orient-portrait.copies-2 .poster-accept-pill { display: none; }
+    .orient-portrait.copies-2 .poster-shop-name { font-size: 21px; }
+    .orient-portrait.copies-2 .poster-mid { flex-direction: row; gap: 22px; padding: 12px 16px; }
+    .orient-portrait.copies-2 .qr-img-el { width: 175px; height: 175px; }
+    .orient-portrait.copies-2 .scan-heading { font-size: 17px; margin-bottom: 8px; }
 
-    /* 6 Copies (2x3) */
-    .copies-6 .poster-top { padding: 9px 8px; }
-    .copies-6 .poster-accept-pill { display: none; }
-    .copies-6 .poster-shop-name { font-size: 15px; }
-    .copies-6 .poster-tagline { font-size: 9.5px; margin-top: 2px; }
-    .copies-6 .poster-mid { padding: 6px; }
-    .copies-6 .scan-heading { font-size: 11px; margin-bottom: 5px; }
-    .copies-6 .qr-frame { padding: 5px; border-radius: 9px; border-width: 2px; }
-    .copies-6 .qr-img-el { width: 110px; height: 110px; }
-    .copies-6 .fixed-amt-badge { font-size: 10px; padding: 2px 8px; margin-top: 4px; }
-    .copies-6 .upi-id-pill { margin-top: 5px; padding: 3px 8px; font-size: 10.5px; }
-    .copies-6 .upi-id-pill span { font-size: 11px; }
-    .copies-6 .apps-strip { margin-top: 5px; gap: 3px; }
-    .copies-6 .app-chip { font-size: 8px; padding: 2px 5px; }
-    .copies-6 .poster-bottom { padding: 4px 6px; font-size: 8.5px; }
+    /* 3 Copies (Landscape 3x1 Vertical Strips) */
+    .orient-landscape.copies-3 .poster-top { padding: 14px 10px; }
+    .orient-landscape.copies-3 .poster-accept-pill { font-size: 9px; padding: 3px 9px; margin-bottom: 6px; }
+    .orient-landscape.copies-3 .poster-shop-name { font-size: 18px; }
+    .orient-landscape.copies-3 .poster-tagline { font-size: 10.5px; }
+    .orient-landscape.copies-3 .poster-mid { padding: 10px 8px; }
+    .orient-landscape.copies-3 .scan-heading { font-size: 14px; margin-bottom: 8px; }
+    .orient-landscape.copies-3 .qr-frame { padding: 9px; border-radius: 12px; border-width: 2.5px; }
+    .orient-landscape.copies-3 .qr-img-el { width: 175px; height: 175px; }
+    .orient-landscape.copies-3 .upi-id-pill { margin-top: 10px; padding: 5px 8px; font-size: 12px; }
+    .orient-landscape.copies-3 .upi-id-pill span { font-size: 12.5px; }
+    .orient-landscape.copies-3 .apps-strip { margin-top: 8px; gap: 4px; }
+    .orient-landscape.copies-3 .app-chip { font-size: 9px; padding: 3px 6px; }
+    .orient-landscape.copies-3 .poster-bottom { padding: 7px 8px; font-size: 9.5px; }
 
-    /* 8 Copies (2x4) */
+    /* 3 Copies (Portrait 1x3) */
+    .orient-portrait.copies-3 .poster-top { padding: 8px 12px; }
+    .orient-portrait.copies-3 .poster-accept-pill { display: none; }
+    .orient-portrait.copies-3 .poster-shop-name { font-size: 17px; }
+    .orient-portrait.copies-3 .poster-mid { flex-direction: row; gap: 16px; padding: 6px 12px; }
+    .orient-portrait.copies-3 .qr-img-el { width: 122px; height: 122px; }
+    .orient-portrait.copies-3 .scan-heading { font-size: 13px; margin-bottom: 4px; }
+    .orient-portrait.copies-3 .upi-id-pill { margin-top: 6px; padding: 4px 10px; font-size: 12px; }
+    .orient-portrait.copies-3 .apps-strip { margin-top: 6px; gap: 4px; }
+    .orient-portrait.copies-3 .app-chip { font-size: 9px; padding: 2px 6px; }
+    .orient-portrait.copies-3 .poster-bottom { padding: 5px 8px; font-size: 9.5px; }
+
+    /* 4 Copies (Portrait 2x2 Vertical Cards) */
+    .orient-portrait.copies-4 .poster-top { padding: 13px 10px 11px; }
+    .orient-portrait.copies-4 .poster-accept-pill { font-size: 9.5px; padding: 3px 10px; margin-bottom: 5px; }
+    .orient-portrait.copies-4 .poster-shop-name { font-size: 17.5px; }
+    .orient-portrait.copies-4 .poster-tagline { font-size: 10.5px; margin-top: 3px; }
+    .orient-portrait.copies-4 .poster-mid { padding: 8px; }
+    .orient-portrait.copies-4 .scan-heading { font-size: 13.5px; margin-bottom: 7px; }
+    .orient-portrait.copies-4 .qr-frame { padding: 7px; border-radius: 11px; border-width: 2.5px; }
+    .orient-portrait.copies-4 .qr-img-el { width: 152px; height: 152px; }
+    .orient-portrait.copies-4 .upi-id-pill { margin-top: 7px; padding: 4px 9px; font-size: 11.5px; }
+    .orient-portrait.copies-4 .upi-id-pill span { font-size: 12px; }
+    .orient-portrait.copies-4 .apps-strip { margin-top: 7px; gap: 4px; }
+    .orient-portrait.copies-4 .app-chip { font-size: 8.5px; padding: 2px 6px; }
+    .orient-portrait.copies-4 .poster-bottom { padding: 6px 8px; font-size: 9.5px; }
+
+    /* 4 Copies (Landscape 2x2) */
+    .orient-landscape.copies-4 .poster-top { padding: 9px 10px; }
+    .orient-landscape.copies-4 .poster-accept-pill { display: none; }
+    .orient-landscape.copies-4 .poster-shop-name { font-size: 17px; }
+    .orient-landscape.copies-4 .poster-mid { flex-direction: row; gap: 14px; padding: 8px 10px; }
+    .orient-landscape.copies-4 .qr-img-el { width: 128px; height: 128px; }
+    .orient-landscape.copies-4 .scan-heading { font-size: 13px; margin-bottom: 5px; }
+    .orient-landscape.copies-4 .upi-id-pill { margin-top: 6px; padding: 4px 8px; font-size: 11.5px; }
+    .orient-landscape.copies-4 .apps-strip { margin-top: 6px; gap: 4px; }
+    .orient-landscape.copies-4 .app-chip { font-size: 8.5px; padding: 2px 5px; }
+    .orient-landscape.copies-4 .poster-bottom { padding: 5px 8px; font-size: 9px; }
+
+    /* 6 Copies (Landscape 3x2 Vertical Standees) */
+    .orient-landscape.copies-6 .poster-top { padding: 8px 8px; }
+    .orient-landscape.copies-6 .poster-accept-pill { display: none; }
+    .orient-landscape.copies-6 .poster-shop-name { font-size: 15px; }
+    .orient-landscape.copies-6 .poster-tagline { font-size: 9.5px; margin-top: 2px; }
+    .orient-landscape.copies-6 .poster-mid { padding: 6px; }
+    .orient-landscape.copies-6 .scan-heading { font-size: 11px; margin-bottom: 5px; }
+    .orient-landscape.copies-6 .qr-frame { padding: 5px; border-radius: 9px; border-width: 2px; }
+    .orient-landscape.copies-6 .qr-img-el { width: 112px; height: 112px; }
+    .orient-landscape.copies-6 .upi-id-pill { margin-top: 5px; padding: 3px 8px; font-size: 10.5px; }
+    .orient-landscape.copies-6 .upi-id-pill span { font-size: 11px; }
+    .orient-landscape.copies-6 .apps-strip { margin-top: 5px; gap: 3px; }
+    .orient-landscape.copies-6 .app-chip { font-size: 8px; padding: 2px 5px; }
+    .orient-landscape.copies-6 .poster-bottom { padding: 4px 6px; font-size: 8.5px; }
+
+    /* 6 Copies (Portrait 2x3) */
+    .orient-portrait.copies-6 .poster-top { padding: 8px 8px; }
+    .orient-portrait.copies-6 .poster-accept-pill { display: none; }
+    .orient-portrait.copies-6 .poster-shop-name { font-size: 14.5px; }
+    .orient-portrait.copies-6 .poster-mid { padding: 6px; }
+    .orient-portrait.copies-6 .qr-img-el { width: 110px; height: 110px; }
+    .orient-portrait.copies-6 .scan-heading { font-size: 11px; margin-bottom: 4px; }
+    .orient-portrait.copies-6 .upi-id-pill { margin-top: 5px; padding: 3px 7px; font-size: 10px; }
+    .orient-portrait.copies-6 .apps-strip { margin-top: 4px; gap: 3px; }
+    .orient-portrait.copies-6 .app-chip { font-size: 7.5px; padding: 1px 4px; }
+    .orient-portrait.copies-6 .poster-bottom { padding: 4px 6px; font-size: 8.5px; }
+
+    /* 8 Copies (Portrait 2x4 Horizontal Stickers) */
     .copies-8 .qr-poster-unit { border-width: 2px; border-radius: 8px; }
     .copies-8 .poster-top { padding: 6px 6px; }
     .copies-8 .poster-accept-pill, .copies-8 .poster-tagline, .copies-8 .poster-bottom { display: none; }
@@ -555,14 +676,14 @@
     .copies-8 .poster-mid { padding: 6px; flex-direction: row; gap: 10px; }
     .copies-8 .scan-heading { font-size: 10px; margin-bottom: 4px; }
     .copies-8 .qr-frame { padding: 4px; border-radius: 7px; border-width: 1.5px; }
-    .copies-8 .qr-img-el { width: 98px; height: 98px; }
+    .copies-8 .qr-img-el { width: 100px; height: 100px; }
     .copies-8 .fixed-amt-badge { font-size: 9px; padding: 1px 6px; margin-top: 3px; }
     .copies-8 .upi-id-pill { margin-top: 4px; padding: 3px 6px; font-size: 9.5px; }
     .copies-8 .upi-id-pill span { font-size: 10px; }
     .copies-8 .apps-strip { margin-top: 4px; gap: 2px; }
     .copies-8 .app-chip { font-size: 7.5px; padding: 1px 4px; }
 
-    /* 10 Copies (2x5) */
+    /* 10 Copies (Portrait 2x5 Horizontal Stickers) */
     .copies-10 .qr-poster-unit { border-width: 2px; border-radius: 7px; }
     .copies-10 .poster-top { padding: 4px 6px; }
     .copies-10 .poster-accept-pill, .copies-10 .poster-tagline, .copies-10 .poster-bottom, .copies-10 .apps-strip { display: none; }
@@ -570,7 +691,7 @@
     .copies-10 .poster-mid { padding: 4px 8px; flex-direction: row; gap: 10px; }
     .copies-10 .scan-heading { font-size: 9.5px; margin-bottom: 3px; }
     .copies-10 .qr-frame { padding: 3px; border-radius: 6px; border-width: 1.5px; }
-    .copies-10 .qr-img-el { width: 82px; height: 82px; }
+    .copies-10 .qr-img-el { width: 84px; height: 84px; }
     .copies-10 .fixed-amt-badge { font-size: 8.5px; padding: 1px 5px; margin-top: 2px; }
     .copies-10 .upi-id-pill { margin-top: 3px; padding: 2px 6px; font-size: 9px; }
     .copies-10 .upi-id-pill span { font-size: 9.5px; }
@@ -595,7 +716,7 @@
     #a4PosterSheet.theme-dark .app-chip { background: #1e293b; border-color: #334155; color: #e2e8f0; }
     #a4PosterSheet.theme-dark .poster-bottom { background: #020617; border-top-color: #334155; color: #cbd5e1; }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1050px) {
       .kb-workspace { grid-template-columns: 1fr; margin-top: 14px; }
     }
 
@@ -609,13 +730,13 @@
     }
 
     @media print {
-      @page { size: A4 portrait; margin: 6mm; }
       html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
       body * { visibility: hidden !important; }
       #a4PosterSheet, #a4PosterSheet * { visibility: visible !important; }
       #a4PosterSheet {
         position: fixed !important; left: 0 !important; top: 0 !important;
-        width: 100% !important; max-width: 100% !important; height: 280mm !important; min-height: 280mm !important;
+        width: 100% !important; max-width: 100% !important;
+        height: 100% !important; min-height: 100% !important;
         margin: 0 !important; box-shadow: none !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -677,6 +798,14 @@
       </div>
 
       <div class="fld">
+        <label id="lbl_orient">पेपर ओरिएंटेशन (Auto-Selected Best Fit / Manual Switch)</label>
+        <div class="orient-pills">
+          <button type="button" class="o-pill active" id="btn_orient_portrait" onclick="setOrientation('portrait', true)">📄 Portrait (खड़ा A4)</button>
+          <button type="button" class="o-pill" id="btn_orient_landscape" onclick="setOrientation('landscape', true)">🖼️ Landscape (आड़ा A4)</button>
+        </div>
+      </div>
+
+      <div class="fld">
         <label id="lbl_theme">पोस्टर थीम चुनें (Poster Design Theme)</label>
         <div class="theme-pills">
           <button type="button" class="t-pill active" onclick="setPosterTheme('theme-blue', this)">🔵 Royal Blue</button>
@@ -721,7 +850,10 @@
     <!-- Right: Live A4 Poster Preview + Attached Print & HD PDF Buttons -->
     <section class="preview-card">
       <div class="preview-toolbar">
-        <div class="preview-toolbar-title">📄 A4 Sheet Preview (<span id="preview_copy_badge">1 Copy</span>)</div>
+        <div class="preview-toolbar-title">
+          📄 A4 Sheet Preview (<span id="preview_copy_badge">1 Copy</span>)
+          <span class="orient-chip" id="preview_orient_badge">Portrait</span>
+        </div>
         <div class="actions">
           <button type="button" class="btn-action btn-print" id="btn_ui_print" onclick="printPosterDirect()">🖨️ Direct Print</button>
           <button type="button" class="btn-action btn-pdf" id="btn_ui_pdf" onclick="downloadA4PDF()">📥 Download HD PDF</button>
@@ -729,7 +861,7 @@
       </div>
 
       <div class="preview-scroll-box">
-        <div id="a4PosterSheet" class="theme-blue copies-1"></div>
+        <div id="a4PosterSheet" class="theme-blue orient-portrait copies-1"></div>
       </div>
     </section>
 
@@ -740,7 +872,19 @@
   let curLang = 'hi';
   let currentPosterTheme = 'theme-blue';
   let currentCopyCount = 1;
-  const STORAGE_KEY = 'kb_upi_poster_v2';
+  let currentOrientation = 'portrait';
+  const STORAGE_KEY = 'kb_upi_poster_v3';
+
+  // Best default orientation mapping per copy count
+  const BEST_ORIENTATION_MAP = {
+    1: 'portrait',
+    2: 'landscape',
+    3: 'landscape',
+    4: 'portrait',
+    6: 'landscape',
+    8: 'portrait',
+    10: 'portrait'
+  };
 
   const I18N = {
     hi: {
@@ -877,11 +1021,34 @@
     localStorage.setItem('kb_theme', isDark ? 'dark' : 'light');
   }
 
+  function setOrientation(orient, shouldRender = true) {
+    currentOrientation = (orient === 'landscape') ? 'landscape' : 'portrait';
+    $('btn_orient_portrait').classList.toggle('active', currentOrientation === 'portrait');
+    $('btn_orient_landscape').classList.toggle('active', currentOrientation === 'landscape');
+    $('preview_orient_badge').innerText = currentOrientation === 'landscape' ? 'Landscape' : 'Portrait';
+
+    // Update @page print rule dynamically
+    const printStyle = $('dynamicPrintPageStyle');
+    if (printStyle) {
+      printStyle.textContent = `@page { size: A4 ${currentOrientation}; margin: 6mm; }`;
+    }
+
+    if (shouldRender) {
+      saveLocally();
+      renderPoster();
+    }
+  }
+
   function setCopyCount(count, btn) {
     currentCopyCount = Number(count) || 1;
     document.querySelectorAll('.c-pill').forEach(p => p.classList.remove('active'));
     if (btn) btn.classList.add('active');
     $('preview_copy_badge').innerText = `${currentCopyCount} ${currentCopyCount === 1 ? 'Copy' : 'Copies'}`;
+
+    // Automatically switch to best orientation for the chosen copy count
+    const bestOrient = BEST_ORIENTATION_MAP[currentCopyCount] || 'portrait';
+    setOrientation(bestOrient, false);
+
     saveLocally();
     renderPoster();
   }
@@ -921,7 +1088,8 @@
         amt: $('in_amt').value,
         footer: $('in_footer').value,
         theme: currentPosterTheme,
-        copies: currentCopyCount
+        copies: currentCopyCount,
+        orientation: currentOrientation
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       const ind = $('save_indicator');
@@ -951,6 +1119,9 @@
           p.classList.toggle('active', Number(p.dataset.copy) === currentCopyCount);
         });
       }
+      if (saved.orientation) {
+        setOrientation(saved.orientation, false);
+      }
     } catch (e) {}
   }
 
@@ -964,6 +1135,13 @@
     return String(str || '').replace(/[&<>"']/g, m => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
+  }
+
+  function isCardHorizontal() {
+    if (currentCopyCount === 8 || currentCopyCount === 10) return true;
+    if (currentOrientation === 'landscape' && (currentCopyCount === 1 || currentCopyCount === 4)) return true;
+    if (currentOrientation === 'portrait' && (currentCopyCount === 2 || currentCopyCount === 3)) return true;
+    return false;
   }
 
   function renderPoster() {
@@ -1000,9 +1178,9 @@
     }
 
     const sheet = $('a4PosterSheet');
-    sheet.className = `${currentPosterTheme} copies-${currentCopyCount}`;
+    sheet.className = `${currentPosterTheme} orient-${currentOrientation} copies-${currentCopyCount}`;
 
-    const isHorizontalLayout = (currentCopyCount === 3 || currentCopyCount === 8 || currentCopyCount === 10);
+    const horizontalMode = isCardHorizontal();
 
     const singleCardHtml = `
       <div class="qr-poster-unit">
@@ -1013,7 +1191,7 @@
         </div>
 
         <div class="poster-mid">
-          ${isHorizontalLayout ? `
+          ${horizontalMode ? `
             <div class="qr-frame">
               <img class="qr-img-el" src="${qrDataUrl}" alt="UPI QR" />
               ${amtBadgeHtml}
@@ -1052,7 +1230,7 @@
     sheet.innerHTML = Array(currentCopyCount).fill(singleCardHtml).join('');
   }
 
-  /* ==================== PROVEN A4 PDF EXPORT (VISIBLE OVERLAY + RELATIVE STAGING) ==================== */
+  /* ==================== PROVEN A4 PDF EXPORT (PORTRAIT & LANDSCAPE SYNCED) ==================== */
   async function downloadA4PDF() {
     const btn = document.querySelector('.actions .btn-pdf');
     const originalButtonText = btn ? btn.textContent : '';
@@ -1075,7 +1253,10 @@
       btn.textContent = '⏳ Generating PDF...';
     }
 
-    const PDF_WIDTH = 680;
+    const isLand = (currentOrientation === 'landscape');
+    const PDF_WIDTH = isLand ? 960 : 680;
+    const PDF_HEIGHT = isLand ? 675 : 965;
+
     const clone = source.cloneNode(true);
     clone.removeAttribute('id');
     clone.dir = document.documentElement.dir || 'ltr';
@@ -1085,8 +1266,8 @@
       `width:${PDF_WIDTH}px`,
       `max-width:${PDF_WIDTH}px`,
       `min-width:${PDF_WIDTH}px`,
-      'height:965px',
-      'min-height:965px',
+      `height:${PDF_HEIGHT}px`,
+      `min-height:${PDF_HEIGHT}px`,
       'margin:0',
       'box-shadow:none',
       'box-sizing:border-box',
@@ -1103,7 +1284,7 @@
     document.body.appendChild(overlay);
 
     const shopClean = ($('in_shop').value.trim() || 'Shop').replace(/[^a-zA-Z0-9-_]/g, '_');
-    const filename = `KaamKaj_UPI_QR_${currentCopyCount}x_${shopClean}.pdf`;
+    const filename = `KaamKaj_UPI_QR_${currentCopyCount}x_${currentOrientation}_${shopClean}.pdf`;
 
     try {
       await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 150)));
@@ -1124,7 +1305,7 @@
           windowWidth: PDF_WIDTH,
           backgroundColor: '#ffffff'
         },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true }
+        jsPDF: { unit: 'mm', format: 'a4', orientation: currentOrientation, compress: true }
       }).from(staging).save();
     } catch (error) {
       console.error('UPI Poster PDF export failed:', error);
